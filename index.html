@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pharmacy Systems — Master Training Directory</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #1e3a8a 0%, #0f172a 58%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px 18px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 26px; }
+  .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 11px; padding-top: 8px; }
+  .logo-badge {
+    width: 60px; height: 60px; border-radius: 16px;
+    background: linear-gradient(135deg, #2563eb, #0f766e);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; box-shadow: 0 10px 28px rgba(37, 99, 235, 0.45);
+  }
+  h1 { font-size: clamp(22px, 4vw, 33px); font-weight: 900; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14.5px; max-width: 680px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7; font-size: 11.5px; font-weight: 700;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .sys-card {
+    background: rgba(30, 41, 59, 0.9); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    transition: 0.18s ease;
+  }
+  .sys-card:hover { border-color: #60a5fa; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45); }
+  .sys-card.temp:hover { border-color: #34d399; }
+
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 4px 10px; border-radius: 8px; margin-bottom: 10px;
+  }
+  .tag-indigo { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; }
+  .tag-emerald { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+
+  .sys-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .sys-card p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px; }
+
+  .sub-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .sub-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.2); color: #e2e8f0; text-decoration: none;
+    font-size: 12.8px; font-weight: 600; transition: 0.15s;
+  }
+  .sub-link:hover { background: rgba(37, 99, 235, 0.22); border-color: #60a5fa; color: #fff; }
+
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    padding: 12px 16px; border-radius: 12px; font-weight: 800; font-size: 13.5px;
+    color: #fff; text-decoration: none; background: #4f46e5;
+  }
+  .sys-card.temp .cta { background: #059669; }
+
+  /* Repo Path Configurator */
+  .config-box {
+    background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 20px; font-size: 12.5px; color: var(--muted);
+  }
+  .config-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  .config-field { display: flex; align-items: center; gap: 6px; background: #1e293b; border: 1px solid #475569; padding: 6px 10px; border-radius: 9px; }
+  .config-field label { font-size: 11.5px; font-weight: 700; color: #cbd5e1; }
+  .config-field input {
+    background: transparent; border: none; color: #5eead4; font-family: monospace;
+    font-size: 12.5px; font-weight: 700; width: 145px; outline: none;
+  }
+  .btn-sm {
+    cursor: pointer; padding: 7px 12px; border-radius: 9px; border: 1px solid #475569;
+    background: #2563eb; color: #fff; font-size: 12px; font-weight: 700;
+  }
+  footer { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 24px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="logo-badge">🧭</div>
+      <span class="pill">🔗 Multi-Repository Master Directory</span>
+      <h1>Pharmacy Systems — Master Training Portal</h1>
+      <p class="subtitle">
+        Central directory linking separate system training repositories together. Share this master portal with multi-system teams, or share each system's standalone repository URL directly with its specific audience.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <!-- REPO 1: PHIS ROLE PORTAL -->
+      <div class="sys-card">
+        <div>
+          <span class="tag tag-indigo">Repository 1 • Account &amp; Role Access</span>
+          <h2>🏥 PhIS Role Portal Guides</h2>
+          <p>Interactive simulators for PhIS/CPS user registration, 3-Gate approvals, Telegram 1-Tap triage, e-ABX surveillance, and bulk role transfers.</p>
+          <div class="sub-links">
+            <a class="sub-link" id="link-phis-reg" href="#"><span>📝 Staff Self-Registration Simulator</span><span>Open →</span></a>
+            <a class="sub-link" id="link-phis-ab" href="#"><span>🛡️ Admin, Boss (KPF/KJF), HOD &amp; e-ABX</span><span>Open →</span></a>
+            <a class="sub-link" id="link-phis-all" href="#"><span>📚 Complete End-to-End PhIS Guide</span><span>Open →</span></a>
+          </div>
+        </div>
+        <a class="cta" id="link-phis-hub" href="#">Open PhIS Role Portal Hub →</a>
+      </div>
+
+      <!-- REPO 2: TEMPERATURE SURVEILLANCE -->
+      <div class="sys-card temp">
+        <div>
+          <span class="tag tag-emerald">Repository 2 • Cold Chain &amp; Room Monitoring</span>
+          <h2>🌡️ Temperature &amp; Humidity Surveillance</h2>
+          <p>Interactive simulators for daily shift thermometer scanning via Telegram AI bot, excursion remarks, and 2-person monthly report sign-off.</p>
+          <div class="sub-links">
+            <a class="sub-link" id="link-temp-staff" href="#"><span>📱 Staff Temperature Recording Simulator</span><span>Open →</span></a>
+            <a class="sub-link" id="link-temp-admin" href="#"><span>⚙️ Admin Setup &amp; 2-Person Sign-Off</span><span>Open →</span></a>
+          </div>
+        </div>
+        <a class="cta" id="link-temp-hub" href="#">Open Temperature Surveillance Hub →</a>
+      </div>
+    </div>
+
+    <!-- REPO NAME CONFIGURATOR -->
+    <div class="config-box">
+      <div>
+        <strong style="color:#f8fafc;">⚙️ Linked GitHub Repository Names:</strong>
+        Automatically uses your <code>https://&lt;username&gt;.github.io/</code> domain when hosted on GitHub Pages. Adjust the two repository names below if yours differ:
+      </div>
+      <div class="config-row">
+        <div class="config-field">
+          <label>PhIS Repo:</label>
+          <input id="inpPhisRepo" value="phis-guide" />
+        </div>
+        <div class="config-field">
+          <label>Temp Repo:</label>
+          <input id="inpTempRepo" value="temp-guide" />
+        </div>
+        <button class="btn-sm" onclick="applyRepos(true)">Update &amp; Copy Shareable Master URL</button>
+      </div>
+      <div id="resolvedPreview" style="margin-top:8px;font-family:monospace;font-size:11.5px;color:#94a3b8;"></div>
+    </div>
+  </div>
+
+  <footer>
+    Master Training Directory • Links independent GitHub Pages repositories under one central portal.
+  </footer>
+
+<script>
+// Default repository names under your GitHub account (https://<username>.github.io/<repo>/)
+const DEFAULT_PHIS_REPO = 'phis-guide';
+const DEFAULT_TEMP_REPO = 'temp-guide';
+
+function getOriginBase() {
+  if (window.location.protocol.startsWith('http')) {
+    return window.location.origin;
+  }
+  return 'https://<your-username>.github.io';
+}
+
+function applyRepos(copyLink = false) {
+  const phisRepo = document.getElementById('inpPhisRepo').value.trim().replace(/^\/+|\/+$/g, '') || DEFAULT_PHIS_REPO;
+  const tempRepo = document.getElementById('inpTempRepo').value.trim().replace(/^\/+|\/+$/g, '') || DEFAULT_TEMP_REPO;
+  const base = getOriginBase();
+
+  const phisBase = `${base}/${phisRepo}`;
+  const tempBase = `${base}/${tempRepo}`;
+
+  document.getElementById('link-phis-hub').href = `${phisBase}/`;
+  document.getElementById('link-phis-reg').href = `${phisBase}/user_registration.html`;
+  document.getElementById('link-phis-ab').href = `${phisBase}/admin_and_boss.html`;
+  document.getElementById('link-phis-all').href = `${phisBase}/complete_user_guide.html`;
+
+  document.getElementById('link-temp-hub').href = `${tempBase}/`;
+  document.getElementById('link-temp-staff').href = `${tempBase}/staff.html`;
+  document.getElementById('link-temp-admin').href = `${tempBase}/admin.html`;
+
+  document.getElementById('resolvedPreview').textContent =
+    `Linked: ${phisBase}/  •  ${tempBase}/`;
+
+  if (copyLink) {
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.set('phis', phisRepo);
+    shareUrl.searchParams.set('temp', tempRepo);
+    navigator.clipboard.writeText(shareUrl.toString()).then(() => {
+      alert('✅ Links updated and Master Portal URL copied to clipboard!');
+    });
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('phis')) document.getElementById('inpPhisRepo').value = params.get('phis');
+  if (params.get('temp')) document.getElementById('inpTempRepo').value = params.get('temp');
+  applyRepos(false);
+});
+</script>
+</body>
+</html>
