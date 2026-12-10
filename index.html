@@ -24,7 +24,7 @@
     padding: 32px 18px;
     line-height: 1.5;
   }
-  .wrap { max-width: 1220px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 26px; }
+  .wrap { max-width: 1220px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 28px; }
   .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 11px; padding-top: 8px; }
   .logo-badge {
     width: 60px; height: 60px; border-radius: 16px;
@@ -83,9 +83,10 @@
   .sys-card.temp .cta { background: #059669; }
   .sys-card.tcm .cta { background: #0f766e; }
 
-  /* Repo Path Configurator */
+  /* Hidden Admin-Only Configurator (Revealed only via ?config=1) */
   .config-box {
-    background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border); border-radius: 16px;
+    display: none;
+    background: rgba(15, 23, 42, 0.85); border: 1px dashed #60a5fa; border-radius: 16px;
     padding: 16px 20px; font-size: 12.5px; color: var(--muted);
   }
   .config-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
@@ -109,7 +110,7 @@
       <span class="pill">🔗 Multi-Repository Master Directory</span>
       <h1>Pharmacy Systems — Master Training Portal</h1>
       <p class="subtitle">
-        Central directory linking separate system training repositories together. Share this master portal with multi-system teams, or share each system's standalone repository URL directly with its specific audience.
+        Central directory linking separate system training repositories together. Select a module below to launch its interactive training simulator.
       </p>
     </div>
 
@@ -117,7 +118,7 @@
       <!-- REPO 1: PHIS ROLE PORTAL -->
       <div class="sys-card">
         <div>
-          <span class="tag tag-indigo">Repository 1 • Account &amp; Role Access</span>
+          <span class="tag tag-indigo">Module 1 • Account &amp; Role Access</span>
           <h2>🏥 PhIS Role Portal Guides</h2>
           <p>Interactive simulators for PhIS/CPS user registration, 3-Gate approvals, Telegram 1-Tap triage, e-ABX surveillance, and bulk role transfers.</p>
           <div class="sub-links">
@@ -132,7 +133,7 @@
       <!-- REPO 2: TEMPERATURE SURVEILLANCE -->
       <div class="sys-card temp">
         <div>
-          <span class="tag tag-emerald">Repository 2 • Cold Chain &amp; Room Monitoring</span>
+          <span class="tag tag-emerald">Module 2 • Cold Chain &amp; Room Monitoring</span>
           <h2>🌡️ Temperature &amp; Humidity Surveillance</h2>
           <p>Interactive simulators for daily shift thermometer scanning via Telegram AI bot, excursion remarks, and 2-person monthly report sign-off.</p>
           <div class="sub-links">
@@ -146,7 +147,7 @@
       <!-- REPO 3: TCM PHARMACY SYSTEM -->
       <div class="sys-card tcm">
         <div>
-          <span class="tag tag-teal">Repository 3 • T&amp;CM Dispensing &amp; Inventory</span>
+          <span class="tag tag-teal">Module 3 • T&amp;CM Dispensing &amp; Inventory</span>
           <h2>🌿 T&amp;CM Pharmacy Operations (v1.9)</h2>
           <p>Interactive sandboxes for daily queue &amp; shift roster, FEFO dispensing, CP1/CP2 clinical workups, Telegram floor bot, and first-time PC deployment.</p>
           <div class="sub-links">
@@ -158,11 +159,11 @@
       </div>
     </div>
 
-    <!-- REPO NAME CONFIGURATOR -->
-    <div class="config-box">
+    <!-- HIDDEN BY DEFAULT: Only shown if ?config=1 is added to URL -->
+    <div class="config-box" id="adminConfigBox">
       <div>
-        <strong style="color:#f8fafc;">⚙️ Linked GitHub Repository Names:</strong>
-        Automatically uses your <code>https://&lt;username&gt;.github.io/</code> domain when hosted on GitHub Pages. Adjust the repository names below if yours differ:
+        <strong style="color:#f8fafc;">🔒 Admin Repo Configurator (Hidden from regular staff):</strong>
+        Set your exact GitHub repository names below, then click <strong>Copy Clean Staff URL</strong> (the generated link keeps this panel hidden for staff):
       </div>
       <div class="config-row">
         <div class="config-field">
@@ -177,21 +178,23 @@
           <label>T&amp;CM Repo:</label>
           <input id="inpTcmRepo" value="tcm-guide" />
         </div>
-        <button class="btn-sm" onclick="applyRepos(true)">Update &amp; Copy Shareable Master URL</button>
+        <button class="btn-sm" onclick="applyRepos(true)">Update &amp; Copy Clean Staff URL</button>
       </div>
       <div id="resolvedPreview" style="margin-top:8px;font-family:monospace;font-size:11.5px;color:#94a3b8;"></div>
     </div>
   </div>
 
   <footer>
-    Master Training Directory • Links independent GitHub Pages repositories under one central portal.
+    Pharmacy Systems Training Portal • Select any system module above to launch its interactive guide.
   </footer>
 
 <script>
-// Default repository names under your GitHub account (https://<username>.github.io/<repo>/)
-const DEFAULT_PHIS_REPO = 'phis-guide';
-const DEFAULT_TEMP_REPO = 'temp-guide';
-const DEFAULT_TCM_REPO  = 'tcm-guide';
+// Hardcode your exact repository names here so the page works cleanly with zero URL parameters
+const REPO_CONFIG = {
+  phis: 'phis-guide',
+  temp: 'temp-guide',
+  tcm:  'tcm-guide'
+};
 
 function getOriginBase() {
   if (window.location.protocol.startsWith('http')) {
@@ -200,10 +203,10 @@ function getOriginBase() {
   return 'https://<your-username>.github.io';
 }
 
-function applyRepos(copyLink = false) {
-  const phisRepo = document.getElementById('inpPhisRepo').value.trim().replace(/^\/+|\/+$/g, '') || DEFAULT_PHIS_REPO;
-  const tempRepo = document.getElementById('inpTempRepo').value.trim().replace(/^\/+|\/+$/g, '') || DEFAULT_TEMP_REPO;
-  const tcmRepo  = document.getElementById('inpTcmRepo').value.trim().replace(/^\/+|\/+$/g, '')  || DEFAULT_TCM_REPO;
+function applyRepos(copyCleanStaffLink = false) {
+  const phisRepo = document.getElementById('inpPhisRepo').value.trim().replace(/^\/+|\/+$/g, '') || REPO_CONFIG.phis;
+  const tempRepo = document.getElementById('inpTempRepo').value.trim().replace(/^\/+|\/+$/g, '') || REPO_CONFIG.temp;
+  const tcmRepo  = document.getElementById('inpTcmRepo').value.trim().replace(/^\/+|\/+$/g, '')  || REPO_CONFIG.tcm;
   const base = getOriginBase();
 
   const phisBase = `${base}/${phisRepo}`;
@@ -224,24 +227,31 @@ function applyRepos(copyLink = false) {
   document.getElementById('link-tcm-admin').href = `${tcmBase}/admin_guide.html`;
 
   document.getElementById('resolvedPreview').textContent =
-    `Linked: ${phisBase}/  •  ${tempBase}/  •  ${tcmBase}/`;
+    `Active Targets: ${phisBase}/  •  ${tempBase}/  •  ${tcmBase}/`;
 
-  if (copyLink) {
+  if (copyCleanStaffLink) {
     const shareUrl = new URL(window.location.href);
-    shareUrl.searchParams.set('phis', phisRepo);
-    shareUrl.searchParams.set('temp', tempRepo);
-    shareUrl.searchParams.set('tcm', tcmRepo);
+    shareUrl.searchParams.delete('config'); // Strip config flag so staff never see the editor
+    if (phisRepo !== REPO_CONFIG.phis) shareUrl.searchParams.set('phis', phisRepo);
+    if (tempRepo !== REPO_CONFIG.temp) shareUrl.searchParams.set('temp', tempRepo);
+    if (tcmRepo  !== REPO_CONFIG.tcm)  shareUrl.searchParams.set('tcm', tcmRepo);
     navigator.clipboard.writeText(shareUrl.toString()).then(() => {
-      alert('✅ Links updated and Master Portal URL copied to clipboard!');
+      alert('✅ Clean Staff URL copied! Staff will NOT see the repository editor box.');
     });
   }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
-  if (params.get('phis')) document.getElementById('inpPhisRepo').value = params.get('phis');
-  if (params.get('temp')) document.getElementById('inpTempRepo').value = params.get('temp');
-  if (params.get('tcm'))  document.getElementById('inpTcmRepo').value  = params.get('tcm');
+  document.getElementById('inpPhisRepo').value = params.get('phis') || REPO_CONFIG.phis;
+  document.getElementById('inpTempRepo').value = params.get('temp') || REPO_CONFIG.temp;
+  document.getElementById('inpTcmRepo').value  = params.get('tcm')  || REPO_CONFIG.tcm;
+
+  // Only reveal the configurator box if ?config=1 is explicitly in the URL
+  if (params.get('config') === '1') {
+    document.getElementById('adminConfigBox').style.display = 'block';
+  }
+
   applyRepos(false);
 });
 </script>
