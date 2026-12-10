@@ -24,7 +24,7 @@
     padding: 32px 18px;
     line-height: 1.5;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 26px; }
+  .wrap { max-width: 1220px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 26px; }
   .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 11px; padding-top: 8px; }
   .logo-badge {
     width: 60px; height: 60px; border-radius: 16px;
@@ -39,17 +39,19 @@
     background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
     color: #6ee7b7; font-size: 11.5px; font-weight: 700;
   }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 1024px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
 
   .sys-card {
     background: rgba(30, 41, 59, 0.9); backdrop-filter: blur(10px);
-    border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+    border: 1px solid var(--border); border-radius: 22px; padding: 24px;
     display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
     transition: 0.18s ease;
   }
   .sys-card:hover { border-color: #60a5fa; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45); }
   .sys-card.temp:hover { border-color: #34d399; }
+  .sys-card.tcm:hover { border-color: #2dd4bf; }
 
   .tag {
     display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
@@ -57,8 +59,9 @@
   }
   .tag-indigo { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; }
   .tag-emerald { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+  .tag-teal { background: rgba(20, 184, 166, 0.2); color: #5eead4; }
 
-  .sys-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .sys-card h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
   .sys-card p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px; }
 
   .sub-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
@@ -69,6 +72,8 @@
     font-size: 12.8px; font-weight: 600; transition: 0.15s;
   }
   .sub-link:hover { background: rgba(37, 99, 235, 0.22); border-color: #60a5fa; color: #fff; }
+  .sys-card.temp .sub-link:hover { background: rgba(16, 185, 129, 0.2); border-color: #34d399; }
+  .sys-card.tcm .sub-link:hover { background: rgba(20, 184, 166, 0.2); border-color: #2dd4bf; }
 
   .cta {
     display: inline-flex; align-items: center; justify-content: center; width: 100%;
@@ -76,6 +81,7 @@
     color: #fff; text-decoration: none; background: #4f46e5;
   }
   .sys-card.temp .cta { background: #059669; }
+  .sys-card.tcm .cta { background: #0f766e; }
 
   /* Repo Path Configurator */
   .config-box {
@@ -87,7 +93,7 @@
   .config-field label { font-size: 11.5px; font-weight: 700; color: #cbd5e1; }
   .config-field input {
     background: transparent; border: none; color: #5eead4; font-family: monospace;
-    font-size: 12.5px; font-weight: 700; width: 145px; outline: none;
+    font-size: 12.5px; font-weight: 700; width: 135px; outline: none;
   }
   .btn-sm {
     cursor: pointer; padding: 7px 12px; border-radius: 9px; border: 1px solid #475569;
@@ -107,7 +113,7 @@
       </p>
     </div>
 
-    <div class="grid-2">
+    <div class="grid-3">
       <!-- REPO 1: PHIS ROLE PORTAL -->
       <div class="sys-card">
         <div>
@@ -136,13 +142,27 @@
         </div>
         <a class="cta" id="link-temp-hub" href="#">Open Temperature Surveillance Hub →</a>
       </div>
+
+      <!-- REPO 3: TCM PHARMACY SYSTEM -->
+      <div class="sys-card tcm">
+        <div>
+          <span class="tag tag-teal">Repository 3 • T&amp;CM Dispensing &amp; Inventory</span>
+          <h2>🌿 T&amp;CM Pharmacy Operations (v1.9)</h2>
+          <p>Interactive sandboxes for daily queue &amp; shift roster, FEFO dispensing, CP1/CP2 clinical workups, Telegram floor bot, and first-time PC deployment.</p>
+          <div class="sub-links">
+            <a class="sub-link" id="link-tcm-staff" href="#"><span>💊 Staff Daily Operations Simulator</span><span>Open →</span></a>
+            <a class="sub-link" id="link-tcm-admin" href="#"><span>🛠️ Admin Setup, CSV Import &amp; AES-256</span><span>Open →</span></a>
+          </div>
+        </div>
+        <a class="cta" id="link-tcm-hub" href="#">Open T&amp;CM Training Hub →</a>
+      </div>
     </div>
 
     <!-- REPO NAME CONFIGURATOR -->
     <div class="config-box">
       <div>
         <strong style="color:#f8fafc;">⚙️ Linked GitHub Repository Names:</strong>
-        Automatically uses your <code>https://&lt;username&gt;.github.io/</code> domain when hosted on GitHub Pages. Adjust the two repository names below if yours differ:
+        Automatically uses your <code>https://&lt;username&gt;.github.io/</code> domain when hosted on GitHub Pages. Adjust the repository names below if yours differ:
       </div>
       <div class="config-row">
         <div class="config-field">
@@ -152,6 +172,10 @@
         <div class="config-field">
           <label>Temp Repo:</label>
           <input id="inpTempRepo" value="temp-guide" />
+        </div>
+        <div class="config-field">
+          <label>T&amp;CM Repo:</label>
+          <input id="inpTcmRepo" value="tcm-guide" />
         </div>
         <button class="btn-sm" onclick="applyRepos(true)">Update &amp; Copy Shareable Master URL</button>
       </div>
@@ -167,6 +191,7 @@
 // Default repository names under your GitHub account (https://<username>.github.io/<repo>/)
 const DEFAULT_PHIS_REPO = 'phis-guide';
 const DEFAULT_TEMP_REPO = 'temp-guide';
+const DEFAULT_TCM_REPO  = 'tcm-guide';
 
 function getOriginBase() {
   if (window.location.protocol.startsWith('http')) {
@@ -178,10 +203,12 @@ function getOriginBase() {
 function applyRepos(copyLink = false) {
   const phisRepo = document.getElementById('inpPhisRepo').value.trim().replace(/^\/+|\/+$/g, '') || DEFAULT_PHIS_REPO;
   const tempRepo = document.getElementById('inpTempRepo').value.trim().replace(/^\/+|\/+$/g, '') || DEFAULT_TEMP_REPO;
+  const tcmRepo  = document.getElementById('inpTcmRepo').value.trim().replace(/^\/+|\/+$/g, '')  || DEFAULT_TCM_REPO;
   const base = getOriginBase();
 
   const phisBase = `${base}/${phisRepo}`;
   const tempBase = `${base}/${tempRepo}`;
+  const tcmBase  = `${base}/${tcmRepo}`;
 
   document.getElementById('link-phis-hub').href = `${phisBase}/`;
   document.getElementById('link-phis-reg').href = `${phisBase}/user_registration.html`;
@@ -192,13 +219,18 @@ function applyRepos(copyLink = false) {
   document.getElementById('link-temp-staff').href = `${tempBase}/staff.html`;
   document.getElementById('link-temp-admin').href = `${tempBase}/admin.html`;
 
+  document.getElementById('link-tcm-hub').href = `${tcmBase}/`;
+  document.getElementById('link-tcm-staff').href = `${tcmBase}/user_guide.html`;
+  document.getElementById('link-tcm-admin').href = `${tcmBase}/admin_guide.html`;
+
   document.getElementById('resolvedPreview').textContent =
-    `Linked: ${phisBase}/  •  ${tempBase}/`;
+    `Linked: ${phisBase}/  •  ${tempBase}/  •  ${tcmBase}/`;
 
   if (copyLink) {
     const shareUrl = new URL(window.location.href);
     shareUrl.searchParams.set('phis', phisRepo);
     shareUrl.searchParams.set('temp', tempRepo);
+    shareUrl.searchParams.set('tcm', tcmRepo);
     navigator.clipboard.writeText(shareUrl.toString()).then(() => {
       alert('✅ Links updated and Master Portal URL copied to clipboard!');
     });
@@ -209,6 +241,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
   if (params.get('phis')) document.getElementById('inpPhisRepo').value = params.get('phis');
   if (params.get('temp')) document.getElementById('inpTempRepo').value = params.get('temp');
+  if (params.get('tcm'))  document.getElementById('inpTcmRepo').value  = params.get('tcm');
   applyRepos(false);
 });
 </script>
