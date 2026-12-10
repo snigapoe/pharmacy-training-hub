@@ -83,23 +83,6 @@
   .sys-card.temp .cta { background: #059669; }
   .sys-card.tcm .cta { background: #0f766e; }
 
-  /* Hidden Admin-Only Configurator (Revealed only via ?config=1) */
-  .config-box {
-    display: none;
-    background: rgba(15, 23, 42, 0.85); border: 1px dashed #60a5fa; border-radius: 16px;
-    padding: 16px 20px; font-size: 12.5px; color: var(--muted);
-  }
-  .config-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
-  .config-field { display: flex; align-items: center; gap: 6px; background: #1e293b; border: 1px solid #475569; padding: 6px 10px; border-radius: 9px; }
-  .config-field label { font-size: 11.5px; font-weight: 700; color: #cbd5e1; }
-  .config-field input {
-    background: transparent; border: none; color: #5eead4; font-family: monospace;
-    font-size: 12.5px; font-weight: 700; width: 135px; outline: none;
-  }
-  .btn-sm {
-    cursor: pointer; padding: 7px 12px; border-radius: 9px; border: 1px solid #475569;
-    background: #2563eb; color: #fff; font-size: 12px; font-weight: 700;
-  }
   footer { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 24px; }
 </style>
 </head>
@@ -158,30 +141,6 @@
         <a class="cta" id="link-tcm-hub" href="#">Open T&amp;CM Training Hub →</a>
       </div>
     </div>
-
-    <!-- HIDDEN BY DEFAULT: Only shown if ?config=1 is added to URL -->
-    <div class="config-box" id="adminConfigBox">
-      <div>
-        <strong style="color:#f8fafc;">🔒 Admin Repo Configurator (Hidden from regular staff):</strong>
-        Set your exact GitHub repository names below, then click <strong>Copy Clean Staff URL</strong> (the generated link keeps this panel hidden for staff):
-      </div>
-      <div class="config-row">
-        <div class="config-field">
-          <label>PhIS Repo:</label>
-          <input id="inpPhisRepo" value="phis-guide" />
-        </div>
-        <div class="config-field">
-          <label>Temp Repo:</label>
-          <input id="inpTempRepo" value="temp-guide" />
-        </div>
-        <div class="config-field">
-          <label>T&amp;CM Repo:</label>
-          <input id="inpTcmRepo" value="tcm-guide" />
-        </div>
-        <button class="btn-sm" onclick="applyRepos(true)">Update &amp; Copy Clean Staff URL</button>
-      </div>
-      <div id="resolvedPreview" style="margin-top:8px;font-family:monospace;font-size:11.5px;color:#94a3b8;"></div>
-    </div>
   </div>
 
   <footer>
@@ -189,70 +148,34 @@
   </footer>
 
 <script>
-// Hardcode your exact repository names here so the page works cleanly with zero URL parameters
+// Edit your 3 exact GitHub repository names here once before committing
 const REPO_CONFIG = {
   phis: 'phis-guide',
   temp: 'temp-guide',
-  tcm:  'tcm-guide'
+  tcm:  'tcm-app'
 };
 
-function getOriginBase() {
-  if (window.location.protocol.startsWith('http')) {
-    return window.location.origin;
-  }
-  return 'https://<your-username>.github.io';
-}
+window.addEventListener('DOMContentLoaded', () => {
+  const base = window.location.protocol.startsWith('http')
+    ? window.location.origin
+    : 'https://<your-username>.github.io';
 
-function applyRepos(copyCleanStaffLink = false) {
-  const phisRepo = document.getElementById('inpPhisRepo').value.trim().replace(/^\/+|\/+$/g, '') || REPO_CONFIG.phis;
-  const tempRepo = document.getElementById('inpTempRepo').value.trim().replace(/^\/+|\/+$/g, '') || REPO_CONFIG.temp;
-  const tcmRepo  = document.getElementById('inpTcmRepo').value.trim().replace(/^\/+|\/+$/g, '')  || REPO_CONFIG.tcm;
-  const base = getOriginBase();
-
-  const phisBase = `${base}/${phisRepo}`;
-  const tempBase = `${base}/${tempRepo}`;
-  const tcmBase  = `${base}/${tcmRepo}`;
+  const phisBase = `${base}/${REPO_CONFIG.phis}`;
+  const tempBase = `${base}/${REPO_CONFIG.temp}`;
+  const tcmBase  = `${base}/${REPO_CONFIG.tcm}`;
 
   document.getElementById('link-phis-hub').href = `${phisBase}/`;
   document.getElementById('link-phis-reg').href = `${phisBase}/user_registration.html`;
-  document.getElementById('link-phis-ab').href = `${phisBase}/admin_and_boss.html`;
+  document.getElementById('link-phis-ab').href  = `${phisBase}/admin_and_boss.html`;
   document.getElementById('link-phis-all').href = `${phisBase}/complete_user_guide.html`;
 
-  document.getElementById('link-temp-hub').href = `${tempBase}/`;
+  document.getElementById('link-temp-hub').href   = `${tempBase}/`;
   document.getElementById('link-temp-staff').href = `${tempBase}/staff.html`;
   document.getElementById('link-temp-admin').href = `${tempBase}/admin.html`;
 
-  document.getElementById('link-tcm-hub').href = `${tcmBase}/`;
+  document.getElementById('link-tcm-hub').href   = `${tcmBase}/`;
   document.getElementById('link-tcm-staff').href = `${tcmBase}/user_guide.html`;
   document.getElementById('link-tcm-admin').href = `${tcmBase}/admin_guide.html`;
-
-  document.getElementById('resolvedPreview').textContent =
-    `Active Targets: ${phisBase}/  •  ${tempBase}/  •  ${tcmBase}/`;
-
-  if (copyCleanStaffLink) {
-    const shareUrl = new URL(window.location.href);
-    shareUrl.searchParams.delete('config'); // Strip config flag so staff never see the editor
-    if (phisRepo !== REPO_CONFIG.phis) shareUrl.searchParams.set('phis', phisRepo);
-    if (tempRepo !== REPO_CONFIG.temp) shareUrl.searchParams.set('temp', tempRepo);
-    if (tcmRepo  !== REPO_CONFIG.tcm)  shareUrl.searchParams.set('tcm', tcmRepo);
-    navigator.clipboard.writeText(shareUrl.toString()).then(() => {
-      alert('✅ Clean Staff URL copied! Staff will NOT see the repository editor box.');
-    });
-  }
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  const params = new URLSearchParams(window.location.search);
-  document.getElementById('inpPhisRepo').value = params.get('phis') || REPO_CONFIG.phis;
-  document.getElementById('inpTempRepo').value = params.get('temp') || REPO_CONFIG.temp;
-  document.getElementById('inpTcmRepo').value  = params.get('tcm')  || REPO_CONFIG.tcm;
-
-  // Only reveal the configurator box if ?config=1 is explicitly in the URL
-  if (params.get('config') === '1') {
-    document.getElementById('adminConfigBox').style.display = 'block';
-  }
-
-  applyRepos(false);
 });
 </script>
 </body>
